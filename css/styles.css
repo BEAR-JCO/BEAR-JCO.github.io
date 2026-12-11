@@ -1,0 +1,66 @@
+body {
+  background-color: #0B0F17;
+  color: #F1F5F9;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Cuadrícula sutil de ingeniería en el fondo del Hero */
+.eng-grid {
+  background-image:
+    linear-gradient(to right, rgba(31, 41, 55, 0.45) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(31, 41, 55, 0.45) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+/* Tarjetas limpias con micro-interacción controlada */
+.tech-card {
+  background-color: #111827;
+  border: 1px solid #1F2937;
+  transition: transform 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.tech-card:hover {
+  border-color: rgba(56, 189, 248, 0.45);
+  background-color: #141C2E;
+}
+
+/* Aparición suave al hacer scroll (máx 0.35s, sin saturar) */
+.reveal {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.35s ease-out, transform 0.35s ease-out;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Estados de nodo activo en simulación bajo demanda */
+.flow-node {
+  transition: border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.flow-node.active-cyan {
+  border-color: #38BDF8 !important;
+  background-color: rgba(56, 189, 248, 0.12) !important;
+  box-shadow: 0 0 18px rgba(56, 189, 248, 0.18);
+}
+
+.flow-node.active-emerald {
+  border-color: #10B981 !important;
+  background-color: rgba(16, 185, 129, 0.12) !important;
+  box-shadow: 0 0 18px rgba(16, 185, 129, 0.18);
+}
+
+/* Respeto estricto a usuarios que prefieren reducir movimiento */
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .tech-card, .flow-node {
+    transition: none !important;
+  }
+}
